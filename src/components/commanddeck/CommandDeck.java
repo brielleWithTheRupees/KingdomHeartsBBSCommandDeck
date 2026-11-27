@@ -1,4 +1,4 @@
-import components.standard.Standard;
+package components.commanddeck;
 
 /**
  * CommandDeck interface.
@@ -25,5 +25,15 @@ public interface CommandDeck extends CommandDeckKernel {
      * @return level of skill
      */
     int level(CommandBuilder s);
+
+    /**
+     * Reports the level of the skill.
+     *
+     * @param s
+     *      the name of a skill pair that is to be upgraded
+     *
+     * @return a new skill
+     */
+    CommandBuilder upgrade(CommandBuilder s);
 
 }

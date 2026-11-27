@@ -1,3 +1,5 @@
+package components.commanddeck;
+
 import components.standard.Standard;
 
 /** Command Deck Kernel interface. */
@@ -15,11 +17,9 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
     void addToDeck(CommandBuilder skill);
 
     /**
-     * Removes {@code skill} from {@code this} {@code quanitity} times.
+     * Removes a pair of {@code skill} from {@code this}.
      * @param skill
      *          the new skill to be added
-     * @param amount
-     *          the number of skills to be removed
      *
      * @updates this
      * @return the skill removed
@@ -27,10 +27,11 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @requires skill is in DOMAIN(this)
      * @ensures {@code this = #this \ <skill>}
      */
-    CommandBuilder removeFromDeck(CommandBuilder skill, int amount);
+    CommandBuilder removeFromDeck(CommandBuilder skill);
 
     /**
      * Reports the quantity associated with {@code s} in {@code this}.
+     * Similar to value in Map.
      *
      * @param s
      *            the name of a skill pair that exists in {@code this}
@@ -48,14 +49,5 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @ensures length = |this|
      */
     int numOfSkills();
-
-    /**
-     * Upgrades the skill depending on the name.
-     * @param s
-     *      the skill to be upgraded
-     *
-     *  @return upgraded skill
-     */
-    CommandBuilder upgrade(CommandBuilder s);
 
 }
