@@ -4,27 +4,55 @@ import components.standard.Standard;
 public interface CommandDeckKernel extends Standard<CommandDeck> {
 
     /**
-     * Adds {@code skill} to the end of {@code this}.
+     * Adds {@code skill} to the end of {@code this}. If {@code skill} is already in
+     * {@code this}. updates the existing entry
+     *
      * @param skill
      *          the new skill to be added
      * @updates this
-     * @ensures {@code this = #this * <skill>}
+     * @ensures {@code this = #this union <skill>}
      */
     void addToDeck(CommandBuilder skill);
 
     /**
-     * Adds {@code skill} to the end of {@code this}.
+     * Removes {@code skill} from {@code this}.
      * @param skill
      *          the new skill to be added
+     *
      * @updates this
-     * @ensures {@code this = #this * <skill>}
+     * @return the skill removed
+     * @updates this
+     * @requires skill is in DOMAIN(this)
+     * @ensures {@code this = #this \ <skill>}
      */
-    void removeFromDeck(CommandBuilder skill);
+    CommandBuilder removeFromDeck(CommandBuilder skill);
 
     /**
-     * Reports the number of skills in this.
+     * Checks if the skill {@code s} exists as a pair in {@code this}.
      *
-     * @return the length of {@code this}
+     * @param s
+     *      the name of a skill pair that exists in {@code this}
+     *
+     * @return true iff {@code this} contains 2 or more skills of {@code s}
+     */
+    boolean hasSkillPair(CommandBuilder s);
+
+    /**
+     * Reports the quantity associated with {@code s} in {@code this}.
+     *
+     * @param s
+     *            the name of a skill pair that exists in {@code this}
+     * @return the quantity associated with skill
+     *
+     * @requires key is in DOMAIN(this)
+     * @ensures (skill, quantity) is in this
+     */
+    int quantity(CommandBuilder s);
+
+    /**
+     * Reports the number of unique skills in {@code this}.
+     *
+     * @return the size of {@code this}
      * @ensures length = |this|
      */
     int numOfSkills();

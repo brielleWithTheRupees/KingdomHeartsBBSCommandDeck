@@ -16,14 +16,14 @@ public interface CommandDeck extends CommandDeckKernel {
     void fuse(CommandBuilder s);
 
     /**
-     * Checks if the skill {@code s} exists as a pair in {@code this}.
+     * Reports the level of the skill.
      *
      * @param s
-     *      the name of a skill pair that exists in {@code this}
+     *      the name of a skill pair that exist in {@code this}
      *
-     * @return true iff {@code this} contains 2 or more skills of {@code s}
+     * @requires s is in DOMAIN(this)
+     * @return level of skill
      */
-    boolean hasSkillPair(CommandBuilder s);
-
+    int level(CommandBuilder s);
 
 }
