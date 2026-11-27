@@ -1,0 +1,38 @@
+
+
+public abstract class CommandDeckSecondary implements CommandDeck {
+
+    // using kernel methods to make secondary
+
+    /**
+     * Fuses two of the same skills contained in {@code this}, into a stronger skill.
+     *
+     * @param s
+     *      the name of a skill pair that exists in {@code this}
+     * @requires s has two copies
+     * @ensures |this| = |#this| - 1
+     */
+    void fuse(CommandBuilder s) {
+
+        if(this.quantity(s) >= 2) { // if this has a pair of the skill we want to fuse
+            this.removeFromDeck(s, 2);
+            CommandBuilder upgradedSkill = s.upgrade();
+            this.addToDeck(upgradedSkill);
+        }
+
+    }
+
+    /**
+     * Reports the level of the skill.
+     *
+     * @param s
+     *      the name of a skill pair that exist in {@code this}
+     *
+     * @requires s is in DOMAIN(this)
+     * @return level of skill
+     */
+    int level(CommandBuilder s) {
+        return s.level();
+    }
+
+}

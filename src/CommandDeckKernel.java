@@ -15,9 +15,11 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
     void addToDeck(CommandBuilder skill);
 
     /**
-     * Removes {@code skill} from {@code this}.
+     * Removes {@code skill} from {@code this} {@code quanitity} times.
      * @param skill
      *          the new skill to be added
+     * @param amount
+     *          the number of skills to be removed
      *
      * @updates this
      * @return the skill removed
@@ -25,17 +27,7 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @requires skill is in DOMAIN(this)
      * @ensures {@code this = #this \ <skill>}
      */
-    CommandBuilder removeFromDeck(CommandBuilder skill);
-
-    /**
-     * Checks if the skill {@code s} exists as a pair in {@code this}.
-     *
-     * @param s
-     *      the name of a skill pair that exists in {@code this}
-     *
-     * @return true iff {@code this} contains 2 or more skills of {@code s}
-     */
-    boolean hasSkillPair(CommandBuilder s);
+    CommandBuilder removeFromDeck(CommandBuilder skill, int amount);
 
     /**
      * Reports the quantity associated with {@code s} in {@code this}.
@@ -56,5 +48,14 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @ensures length = |this|
      */
     int numOfSkills();
+
+    /**
+     * Upgrades the skill depending on the name.
+     * @param s
+     *      the skill to be upgraded
+     *
+     *  @return upgraded skill
+     */
+    CommandBuilder upgrade(CommandBuilder s);
 
 }
