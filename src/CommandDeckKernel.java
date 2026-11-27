@@ -10,7 +10,7 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @updates this
      * @ensures {@code this = #this * <skill>}
      */
-    void addToDeck(SkillBuilder skill);
+    void addToDeck(CommandBuilder skill);
 
     /**
      * Adds {@code skill} to the end of {@code this}.
@@ -19,7 +19,7 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @updates this
      * @ensures {@code this = #this * <skill>}
      */
-    void removeFromDeck(SkillBuilder skill);
+    void removeFromDeck(CommandBuilder skill);
 
     /**
      * Reports the number of skills in this.

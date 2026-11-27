@@ -1,5 +1,5 @@
-/** Class for skillBuilder. */
-public class SkillBuilder {
+/** Class for CommandBuilder. */
+public class CommandBuilder {
 
     /**
     * @param name
@@ -8,6 +8,6 @@ public class SkillBuilder {
     *      the level of the skill
     *
     */
-    record Skill(String name, int level) { }
+    record Command(String name, int level) { }
 
 }
