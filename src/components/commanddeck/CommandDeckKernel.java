@@ -18,6 +18,7 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
 
     /**
      * Removes a pair of {@code skill} from {@code this}.
+     *
      * @param skill
      *          the new skill to be added
      *
@@ -25,6 +26,7 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @return the skill removed
      * @updates this
      * @requires skill is in DOMAIN(this)
+     * @requires quantity of skill >= 2
      * @ensures {@code this = #this \ <skill>}
      */
     CommandBuilder removeFromDeck(CommandBuilder skill);

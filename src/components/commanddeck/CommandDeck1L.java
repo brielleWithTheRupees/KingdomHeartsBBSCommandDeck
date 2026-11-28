@@ -61,10 +61,17 @@ public class CommandDeck1L extends CommandDeckSecondary {
     @Override
     public void addToDeck(CommandBuilder skill) {
 
+        if (this.deck.containsKey(skill)) {
+            int currentQuantity = this.deck.get(skill);
+            this.deck.put(skill, currentQuantity + 1);
+        } else {
+            this.deck.put(skill, 1); // create new entry for a skill
+        }
     }
 
     /**
      * Removes a pair of {@code skill} from {@code this}.
+     *
      * @param skill
      *          the new skill to be added
      *
@@ -72,11 +79,24 @@ public class CommandDeck1L extends CommandDeckSecondary {
      * @return the skill removed
      * @updates this
      * @requires skill is in DOMAIN(this)
+     * @requires quantity of skill >= 2
      * @ensures {@code this = #this \ <skill>}
      */
     @Override
     public CommandBuilder removeFromDeck(CommandBuilder skill) {
-        
+        // need to assert staments that the value for this key is greater than or equal to 2 and that the key exists
+        int quantity = this.deck.get(skill);
+
+        // we remove two pairs from this, if the wuanity is greater than 2 for that skill, subtract 2 from the value and leave it
+        // if it is == 0 after removing too, remove the skill completely from the map
+        int skillsLeft = quantity - 2;
+        if (skillsLeft > 0) {
+            this.deck.replace(skill, skillsLeft);
+        } else if (skillsLeft == 0) {
+            this.deck.remove(skill);
+        }
+
+        return skill;
     }
 
     /**
@@ -118,11 +138,11 @@ public class CommandDeck1L extends CommandDeckSecondary {
 
         for (CommandBuilder skill : this.deck.keySet()) {
             if (currentIndex == index) {
-                foundSkill = skill;
+                return skill;
             }
             currentIndex++;
         }
-        return foundSkill;
+       throw new IndexOutOfBoundsException();
     }
 
 
@@ -131,19 +151,20 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
 
     @Override
-    public void clear() {
+    public final void clear() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'clear'");
     }
 
     @Override
-    public CommandDeck newInstance() {
+    public final CommandDeck newInstance() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'newInstance'");
+        throw new UnsupportedOperationException(
+                "Unimplemented method 'newInstance'");
     }
 
     @Override
-    public void transferFrom(CommandDeck arg0) {
+    public final void transferFrom(CommandDeck arg0) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'transferFrom'");
     }
