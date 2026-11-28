@@ -15,16 +15,16 @@ public interface CommandDeck extends CommandDeckKernel {
      */
     void fuse(CommandBuilder s);
 
-    /**
-     * Reports the level of the skill.
-     *
-     * @param s
-     *      the name of a skill pair that exist in {@code this}
-     *
-     * @requires s is in DOMAIN(this)
-     * @return level of skill
-     */
-    int level(CommandBuilder s);
+    // /**
+    //  * Reports the level of the skill.
+    //  *
+    //  * @param s
+    //  *      the name of a skill pair that exist in {@code this}
+    //  *
+    //  * @requires s is in DOMAIN(this)
+    //  * @return level of skill
+    //  */
+    // int level(CommandBuilder s);
 
     /**
      * Reports the level of the skill.
@@ -32,8 +32,8 @@ public interface CommandDeck extends CommandDeckKernel {
      * @param s
      *      the name of a skill pair that is to be upgraded
      *
-     * @return a new skill
+     * @return the new skill name
      */
-    CommandBuilder upgrade(CommandBuilder s);
+    String upgrade(CommandBuilder s);
 
 }

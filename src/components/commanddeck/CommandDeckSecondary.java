@@ -11,6 +11,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
      *
      * @ensures |this| = |#this| - 1
      * @requires s is in DOMAIN(this)
+     * @requires s.level() == 3 and quantity(s) >= 2
      */
     @Override
     public void fuse(CommandBuilder s) {
@@ -24,7 +25,9 @@ public abstract class CommandDeckSecondary implements CommandDeck {
             this.removeFromDeck(s);
 
             // create upgraded skill
-            CommandBuilder upgradedSkill = this.upgrade(s);
+            String upgradedSkillName = this.upgrade(s);
+
+            CommandBuilder upgradedSkill = new CommandBuilder(upgradedSkillName, 0);
 
             // put back
             this.addToDeck(upgradedSkill);
@@ -32,32 +35,49 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         }
     }
 
-    /**
-     * Reports the level of the skill.
-     *
-     * @param s
-     *      the name of a skill pair that exist in {@code this}
-     *
-     * @requires s is in DOMAIN(this)
-     * @return level of skill
-     */
-    @Override
-    public int level(CommandBuilder s) {
-        return 0;
-    }
+    // /**
+    //  * Reports the level of the skill.
+    //  *
+    //  * @param s
+    //  *      the name of a skill pair that exist in {@code this}
+    //  *
+    //  * @requires s is in DOMAIN(this)
+    //  * @return level of skill
+    //  */
+    // @Override
+    // public String[] stats(CommandBuilder s) {
+    //     return s.name();
+    // }
 
     /**
      * Reports the level of the skill.
      *
      * @param s
-     *      the name of a skill pair that is to be upgraded
+     *      the skill pair that is to be upgraded
      *
      * @return a new skill
      */
     @Override
-    public CommandBuilder upgrade(CommandBuilder s) {
+    public String upgrade(CommandBuilder s) {
 
-        return s;
+        // skil progression
+        switch (s.name()) {
+            case "CURE":
+               return "CURA";
+            case "CURA":
+                return "CURAGA";
+            case "FIRE":
+                return "FIRA";
+            case "FIRA":
+                return "FIRAGA";
+            case "THUNDER":
+                return "THUNDARA";
+            case "THUNDARA":
+                return "THUNDAGA";
+            default:
+                throw new IllegalArgumentException("Unknown skill: " + s.name());
+        }
+
     }
 
 }
