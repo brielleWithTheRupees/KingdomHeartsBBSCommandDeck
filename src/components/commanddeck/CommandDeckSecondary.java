@@ -10,10 +10,26 @@ public abstract class CommandDeckSecondary implements CommandDeck {
      *      the name of a skill pair that exists in {@code this}
      *
      * @ensures |this| = |#this| - 1
+     * @requires s is in DOMAIN(this)
      */
     @Override
     public void fuse(CommandBuilder s) {
+        int requiredLevel = 3;
+        int requiredQuan = 2;
 
+        // to fuse, the level must be 3 and there must be two pairs
+        if (s.level() == requiredLevel && this.quantity(s) >= requiredQuan) {
+
+            // remove two copies from this
+            this.removeFromDeck(s);
+
+            // create upgraded skill
+            CommandBuilder upgradedSkill = this.upgrade(s);
+
+            // put back
+            this.addToDeck(upgradedSkill);
+
+        }
     }
 
     /**
