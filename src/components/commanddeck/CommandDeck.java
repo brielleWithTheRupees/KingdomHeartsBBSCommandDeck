@@ -36,6 +36,5 @@ public interface CommandDeck extends CommandDeckKernel {
      */
     String upgrade(CommandBuilder s);
 
-    
 
 }

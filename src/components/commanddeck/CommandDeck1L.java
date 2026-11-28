@@ -48,7 +48,6 @@ public class CommandDeck1L extends CommandDeckSecondary {
      * Kernel methods ---------------------------------------------------------
      */
 
-
     /**
      * Adds {@code skill} to the end of {@code this}. If {@code skill} is already in
      * {@code this}. updates the existing entry
@@ -84,15 +83,17 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public CommandBuilder removeFromDeck(CommandBuilder skill) {
-        // need to assert staments that the value for this key is greater than or equal to 2 and that the key exists
-        int quantity = this.deck.get(skill);
 
-        // we remove two pairs from this, if the wuanity is greater than 2 for that skill, subtract 2 from the value and leave it
-        // if it is == 0 after removing too, remove the skill completely from the map
+        /*  we remove two pairs from this, if the wuanity is greater than 2 for
+        that skill, subtract 2 from the value and leave it. if it is == 0 after
+        removing too, remove the skill completely from the map.
+        */
+        int quantity = this.deck.get(skill);
         int skillsLeft = quantity - 2;
-        if (skillsLeft > 0) {
+
+        if (quantity > 2) {
             this.deck.replace(skill, skillsLeft);
-        } else if (skillsLeft == 0) {
+        } else {
             this.deck.remove(skill);
         }
 
@@ -112,7 +113,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public int quantity(CommandBuilder s) {
-        return this.deck.get(s);
+        return this.deck.get(s); // ONLY counts unique skill entries, not total skills ;)
     }
 
     /**
@@ -144,7 +145,6 @@ public class CommandDeck1L extends CommandDeckSecondary {
         }
        throw new IndexOutOfBoundsException();
     }
-
 
     /*
      * Standard methods ---------------------------------------------------------
