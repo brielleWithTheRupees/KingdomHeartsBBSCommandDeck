@@ -35,20 +35,6 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         }
     }
 
-    // /**
-    //  * Reports the level of the skill.
-    //  *
-    //  * @param s
-    //  *      the name of a skill pair that exist in {@code this}
-    //  *
-    //  * @requires s is in DOMAIN(this)
-    //  * @return level of skill
-    //  */
-    // @Override
-    // public String[] stats(CommandBuilder s) {
-    //     return s.name();
-    // }
-
     /**
      * Reports the level of the skill.
      *
@@ -79,5 +65,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         }
 
     }
+
+
 
 }
