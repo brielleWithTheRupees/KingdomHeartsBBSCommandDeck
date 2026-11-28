@@ -1,5 +1,6 @@
 package components.commanddeck;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -29,7 +30,18 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     private void createNewRep() {
         // create string object
-        this.deck = new Map<CommandBuilder, Integer>();
+        this.deck = new HashMap<>();
+    }
+
+    /*
+     * Constructors -----------------------------------------------------------
+     */
+
+    /**
+     * No-argument constructor.
+     */
+    public CommandDeck1L() {
+        this.createNewRep();
     }
 
     /*
@@ -64,8 +76,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public CommandBuilder removeFromDeck(CommandBuilder skill) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeFromDeck'");
+        
     }
 
     /**
@@ -81,8 +92,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public int quantity(CommandBuilder s) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'quantity'");
+        return this.deck.get(s);
     }
 
     /**
@@ -93,8 +103,26 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public int numOfSkills() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'numOfSkills'");
+        return this.deck.size();
+    }
+
+    /**
+     *
+     * @param index
+     * @return skill at specified index
+     */
+    @Override
+    public CommandBuilder skillAt(int index) {
+        int currentIndex = 0;
+        CommandBuilder foundSkill = null;
+
+        for (CommandBuilder skill : this.deck.keySet()) {
+            if (currentIndex == index) {
+                foundSkill = skill;
+            }
+            currentIndex++;
+        }
+        return foundSkill;
     }
 
 
