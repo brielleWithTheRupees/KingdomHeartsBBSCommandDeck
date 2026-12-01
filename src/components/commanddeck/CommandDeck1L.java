@@ -3,18 +3,20 @@ package components.commanddeck;
 import java.util.HashMap;
 import java.util.Map;
 
+import components.commanddeck.CommandBuilder.Command;
+import components.map.Map1L;
+
 /**
- * {@code CommandDeck} represented as a {@code Map} with implementations of
+ * {@code CommandDeck} represented as a {java.util.Map} with implementations of
  * primary methods.
  *
  * @convention <pre>
- * [all characters of $this.rep are '0' through '9']  and
- * [$this.rep does not start with '0']
+ * Skills are only considered max level if if it 3.
+ * <K> is CommandBuilder skill object and <V> is the quantity of that specific skill
  * </pre>
- * @correspondence <pre>
- * this = [if $this.rep = "" then 0
- *         else the decimal number whose ordinary depiction is $this.rep]
- * </pre>
+ * @correspondence
+ * this = [value of $this]
+ *
  *
  * @author Azariah Evans
  */
@@ -30,7 +32,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     private void createNewRep() {
         // create string object
-        this.deck = new HashMap<>();
+        this.deck = new HashMap<CommandBuilder, Integer>();
     }
 
     /*
@@ -42,6 +44,43 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     public CommandDeck1L() {
         this.createNewRep();
+    }
+
+    /*
+     * Standard methods ---------------------------------------------------------
+     */
+
+    @Override
+    public final void clear() {
+        this.createNewRep();
+    }
+
+    @Override
+    public final CommandDeck newInstance() {
+        try {
+            return this.getClass().getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(
+                "Cannot construct object of type " + this.getClass());
+        }
+    }
+
+    @Override
+    public final void transferFrom(CommandDeck arg0) {
+        assert arg0 != null : "Violation of: source is not null";
+        assert arg0 != this : "Violation of: source is not this";
+        assert arg0 instanceof CommandDeck1L
+        :"Violation of: source is of dynamic type Map1L<?,?>";
+
+        /*
+         * This cast cannot fail since the assert above would have stopped
+         * execution in that case: source must be of dynamic type Map2<?,?>, and
+         * the ?,? must be K,V or the call would not have compiled.
+         */
+        CommandDeck1L localSource =
+        (CommandDeck1L) arg0;
+        this.deck = localSource.deck;
+        localSource.createNewRep();
     }
 
     /*
@@ -59,6 +98,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public void addToDeck(CommandBuilder skill) {
+        assert skill != null : "Violation of: skill is not null";
 
         if (this.deck.containsKey(skill)) {
             int currentQuantity = this.deck.get(skill);
@@ -83,6 +123,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public CommandBuilder removeFromDeck(CommandBuilder skill) {
+        assert skill != null : "Violation of: key is not null";
 
         /*  we remove two pairs from this, if the wuanity is greater than 2 for
         that skill, subtract 2 from the value and leave it. if it is == 0 after
@@ -146,28 +187,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
        throw new IndexOutOfBoundsException();
     }
 
-    /*
-     * Standard methods ---------------------------------------------------------
-     */
 
-    @Override
-    public final void clear() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'clear'");
-    }
-
-    @Override
-    public final CommandDeck newInstance() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException(
-                "Unimplemented method 'newInstance'");
-    }
-
-    @Override
-    public final void transferFrom(CommandDeck arg0) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'transferFrom'");
-    }
 
 
 }
