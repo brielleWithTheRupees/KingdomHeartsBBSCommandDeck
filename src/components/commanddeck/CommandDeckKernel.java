@@ -3,7 +3,8 @@ package components.commanddeck;
 import components.standard.Standard;
 
 /** Command Deck Kernel interface. */
-public interface CommandDeckKernel extends Standard<CommandDeck> {
+public interface CommandDeckKernel extends Standard<CommandDeck>,
+Iterable<CommandBuilder> {
 
     /**
      * Adds {@code skill} to the end of {@code this}. If {@code skill} is already in
@@ -66,5 +67,15 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      * @ensures length = |this|
      */
     int numOfSkills();
+
+    /**
+     * Reports whether skill exists in this.
+     *
+     * @param skill
+     *            the skill to check
+     * @return whether skill exists in this
+     * @ensures contains = (skill is in DOMAIN(this))
+     */
+    boolean contains(CommandBuilder skill);
 
 }

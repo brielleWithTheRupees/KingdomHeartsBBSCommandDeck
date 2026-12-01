@@ -186,7 +186,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public int quantity(CommandBuilder s) {
-        return this.deck.get(s); // ONLY counts unique skill entries, not total skills ;)
+        return this.deck.get(s); // ONLY counts how many of that skill there are
     }
 
     /**
@@ -197,7 +197,22 @@ public class CommandDeck1L extends CommandDeckSecondary {
      */
     @Override
     public int numOfSkills() {
-        return this.deck.size();
+        return this.deck.size(); // returns amount of unique skills
     }
+
+    /**
+     * Reports whether skill exists in this.
+     *
+     * @param skill
+     *            the skill to check
+     * @return whether skill exists in this
+     * @ensures contains = (skill is in DOMAIN(this))
+     */
+    @Override
+    public boolean contains(CommandBuilder skill) {
+        return this.deck.containsKey(skill);
+    }
+
+    
 
 }

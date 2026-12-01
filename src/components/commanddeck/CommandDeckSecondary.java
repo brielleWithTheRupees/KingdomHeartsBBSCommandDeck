@@ -108,8 +108,6 @@ public abstract class CommandDeckSecondary implements CommandDeck {
             return false;
         }
 
-        
-
         return true;
     }
 
