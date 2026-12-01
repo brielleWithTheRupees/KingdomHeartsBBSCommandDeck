@@ -1,5 +1,7 @@
 package components.commanddeck;
 
+import java.util.Iterator;
+
 /**
  * CommandDeck interface.
  */

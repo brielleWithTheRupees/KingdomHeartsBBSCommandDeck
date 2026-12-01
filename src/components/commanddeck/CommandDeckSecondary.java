@@ -1,5 +1,7 @@
 package components.commanddeck;
 
+import java.util.Iterator;
+
 /** Secondary class. */
 public abstract class CommandDeckSecondary implements CommandDeck {
 
@@ -80,15 +82,38 @@ public abstract class CommandDeckSecondary implements CommandDeck {
 
     }
 
+    /**
+     * Turns this into a string representation of the model.
+    */
     @Override
     public String toString() {
 
         return "";
     }
 
+    /**
+     *  Measures the equality of two objects.
+    */
     @Override
     public boolean equals(Object obj) {
-        
+
+        if (obj == null) {
+            return false;
+        }
+
+        if (!(obj instanceof CommandDeck)) {
+            return false;
+        }
+
+        CommandDeck q = (CommandDeck) obj;
+        if (this.numOfSkills() != q.numOfSkills()) {
+            return false;
+        }
+
+
+
+
+
         return true;
     }
 
