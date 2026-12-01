@@ -1,5 +1,7 @@
 package components.commanddeck;
 
+import java.util.Iterator;
+
 import components.standard.Standard;
 
 /** Command Deck Kernel interface. */
@@ -77,5 +79,10 @@ Iterable<CommandBuilder> {
      * @ensures contains = (skill is in DOMAIN(this))
      */
     boolean contains(CommandBuilder skill);
+
+    /**
+     * @return iterator of type CommandBuilder
+     */
+    Iterator<CommandBuilder> interator();
 
 }

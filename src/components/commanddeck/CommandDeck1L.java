@@ -1,5 +1,6 @@
 package components.commanddeck;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 
 
@@ -213,6 +214,12 @@ public class CommandDeck1L extends CommandDeckSecondary {
         return this.deck.containsKey(skill);
     }
 
-    
+    /**
+     * @return iterator of type CommandBuilder
+     */
+    @Override
+    public Iterator<CommandBuilder> interator() {
+        return this.deck.keySet().iterator();
+    }
 
 }

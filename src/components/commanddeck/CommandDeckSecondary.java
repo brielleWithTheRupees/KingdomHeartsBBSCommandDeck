@@ -108,7 +108,18 @@ public abstract class CommandDeckSecondary implements CommandDeck {
             return false;
         }
 
+        for (CommandBuilder skill : this) {
+            if (!q.contains(skill)) {
+                return false;
+            }
+
+            if (this.quantity(skill) != q.quantity(skill)) {
+                return false;
+            }
+        }
+
         return true;
     }
+
 
 }
