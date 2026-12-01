@@ -52,11 +52,4 @@ public interface CommandDeckKernel extends Standard<CommandDeck> {
      */
     int numOfSkills();
 
-    /**
-     * Returns a ceetain key.
-     * @param index
-     * @return skill at specified index
-     */
-    CommandBuilder skillAt(int index);
-
 }
