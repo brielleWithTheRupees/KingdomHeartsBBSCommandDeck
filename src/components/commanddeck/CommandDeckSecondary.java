@@ -121,5 +121,13 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         return true;
     }
 
+    /**
+     * @return the hash code
+    */
+    @Override
+    public int hashCode() {
+        return this.numOfSkills();
+    }
+
 
 }

@@ -83,6 +83,7 @@ Iterable<CommandBuilder> {
     /**
      * @return iterator of type CommandBuilder
      */
-    Iterator<CommandBuilder> interator();
+    @Override
+    Iterator<CommandBuilder> iterator();
 
 }

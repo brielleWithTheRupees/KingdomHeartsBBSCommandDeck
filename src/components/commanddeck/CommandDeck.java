@@ -1,7 +1,5 @@
 package components.commanddeck;
 
-import java.util.Iterator;
-
 /**
  * CommandDeck interface.
  */
@@ -49,5 +47,11 @@ public interface CommandDeck extends CommandDeckKernel {
     */
     @Override
     String toString();
+
+    /**
+     * @return the hash code
+    */
+    @Override
+    int hashCode();
 
 }

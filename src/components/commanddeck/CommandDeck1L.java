@@ -218,7 +218,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      * @return iterator of type CommandBuilder
      */
     @Override
-    public Iterator<CommandBuilder> interator() {
+    public Iterator<CommandBuilder> iterator() {
         return this.deck.keySet().iterator();
     }
 
