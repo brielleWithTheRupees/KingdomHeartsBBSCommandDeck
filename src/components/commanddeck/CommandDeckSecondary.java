@@ -15,7 +15,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
      */
     @Override
     public void fuse(CommandBuilder s) {
-        int requiredLevel = 3;
+        final int requiredLevel = 3;
         int requiredQuan = 2;
 
         // to fuse, the level must be 3 and there must be two pairs
@@ -80,5 +80,17 @@ public abstract class CommandDeckSecondary implements CommandDeck {
 
     }
 
-    
+    @Override
+    public String toString() {
+
+        return "";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        
+        return true;
+    }
+
+
 }

@@ -36,4 +36,16 @@ public interface CommandDeck extends CommandDeckKernel {
      */
     String upgrade(CommandBuilder s);
 
+    /**
+     *  Measures the equality of two objects.
+    */
+    @Override
+    boolean equals(Object obj);
+
+    /**
+     * Turns this into a string representation of the model.
+    */
+    @Override
+    String toString();
+
 }
