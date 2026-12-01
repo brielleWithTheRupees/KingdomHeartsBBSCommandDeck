@@ -1,7 +1,5 @@
 package components.commanddeck;
 
-import java.util.Iterator;
-
 /** Secondary class. */
 public abstract class CommandDeckSecondary implements CommandDeck {
 
@@ -24,7 +22,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         if (s.level() == requiredLevel && this.quantity(s) >= requiredQuan) {
 
             // remove two copies from this
-            this.removeFromDeck(s);
+            this.removePairFromDeck(s);
 
             // create upgraded skill
             String upgradedSkillName = this.upgrade(s);
@@ -110,12 +108,9 @@ public abstract class CommandDeckSecondary implements CommandDeck {
             return false;
         }
 
-
-
-
+        
 
         return true;
     }
-
 
 }

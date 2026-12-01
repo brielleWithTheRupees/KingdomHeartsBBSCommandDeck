@@ -119,7 +119,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
      * @ensures {@code this = #this \ <skill>}
      */
     @Override
-    public CommandBuilder removeFromDeck(CommandBuilder skill) {
+    public CommandBuilder removePairFromDeck(CommandBuilder skill) {
         assert skill != null : "Violation of: key is not null";
         assert this.quantity(skill) >= 2 : "Violation of: skill quantity < 2";
 
@@ -131,6 +131,40 @@ public class CommandDeck1L extends CommandDeckSecondary {
         int skillsLeft = quantity - 2;
 
         if (quantity > 2) {
+            this.deck.replace(skill, skillsLeft);
+        } else {
+            this.deck.remove(skill);
+        }
+
+        return skill;
+    }
+
+    /**
+     * Removes a single {@code skill} from {@code this}.
+     *
+     * @param skill
+     *          the new skill to be added
+     *
+     * @updates this
+     * @return the skill pair removed
+     * @updates this
+     * @requires skill is in DOMAIN(this)
+     * @requires quantity of skill > 0
+     * @ensures {@code this = #this \ <skill>}
+     */
+    @Override
+    public CommandBuilder removeFromDeck(CommandBuilder skill) {
+        assert skill != null : "Violation of: key is not null";
+        assert this.quantity(skill) > 0 : "Violation of: skill quantity < 2";
+
+        /*  we remove two pairs from this, if the wuanity is greater than 2 for
+        that skill, subtract 2 from the value and leave it. if it is == 0 after
+        removing too, remove the skill completely from the map.
+        */
+        int quantity = this.deck.get(skill);
+        int skillsLeft = quantity - 1;
+
+        if (skillsLeft > 0) {
             this.deck.replace(skill, skillsLeft);
         } else {
             this.deck.remove(skill);
