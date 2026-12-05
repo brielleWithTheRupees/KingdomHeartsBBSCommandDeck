@@ -265,5 +265,38 @@ public class CommandDeckTest {
         assertEquals("THUNDAGA",
                 a.upgrade(new CommandBuilder("THUNDARA", 3)));
     }
+
+    /** Test toString on an empty deck. */
+    @Test
+    public void testToStringEmpty() {
+        CommandDeck a = new CommandDeck1L();
+
+        assertEquals("{}", a.toString());
+    }
+
+    /** Test toString with unique skill. */
+    @Test
+    public void testToStringOneSkill() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        assertEquals("{(CURE, 3): 2}", a.toString());
+    }
+
+    /** Test toString with multiple unique skills. */
+    @Test
+    public void testToStringMultipleSkills() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("FIRE", 1));
+
+        String result = a.toString();
+
+        assertTrue(result.equals("{(CURE, 3): 1, (FIRE, 1): 1}")
+                || result.equals("{(FIRE, 1): 1, (CURE, 3): 1}"));
+    }
+
+
 }
 
