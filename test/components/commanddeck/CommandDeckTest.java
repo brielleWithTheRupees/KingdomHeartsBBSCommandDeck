@@ -1,6 +1,7 @@
 package components.commanddeck;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -298,5 +299,54 @@ public class CommandDeckTest {
     }
 
 
+    /* Equals tests */
+
+    /** Test equuality between empty decks. */
+    @Test public void testEqualsEmpty() {
+        CommandDeck a = new CommandDeck1L();
+        CommandDeck b = new CommandDeck1L();
+
+        assertEquals(a, b);
+    }
+
+    /** Test equuality between empty decks. */
+    @Test public void testEqualsIdentical() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE",3 ));
+        a.addToDeck(new CommandBuilder("FIRE",1));
+
+        CommandDeck b = new CommandDeck1L();
+        b.addToDeck(new CommandBuilder("FIRE",1));
+        b.addToDeck(new CommandBuilder("CURE",3));
+
+        assertEquals(a, b);
+        assertEquals(b, a);
+    }
+
+    /** Test equlity with different quantity same skill. */
+    @Test
+    public void testEqualsDiffQuant() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE",3 ));
+        a.addToDeck(new CommandBuilder("CURE",3));
+
+        CommandDeck b = new CommandDeck1L();
+        b.addToDeck(new CommandBuilder("CURE",3));
+
+        assertFalse(a.equals(b));
+    }
+
+    /** Test equality with different deck sizes. */
+    @Test
+    public void testEqualsDifferentSizes() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        CommandDeck b = new CommandDeck1L();
+
+        assertFalse(a.equals(b));
+    }
+
+    
 }
 
