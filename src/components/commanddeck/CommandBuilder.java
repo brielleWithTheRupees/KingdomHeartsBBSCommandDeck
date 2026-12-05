@@ -18,7 +18,7 @@ public class CommandBuilder {
     *      the level of the skill
     *
     */
-    private Command command;
+    private final Command command;
 
     /**
     * @param name
@@ -43,6 +43,26 @@ public class CommandBuilder {
      */
     public final String name() {
         return this.command.name();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+
+        if (!(obj instanceof CommandBuilder)) {
+            return false;
+        }
+
+        CommandBuilder other = (CommandBuilder) obj;
+
+        return this.command.equals(other.command);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.command.hashCode();
     }
 
 }

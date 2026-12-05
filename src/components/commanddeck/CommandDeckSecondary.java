@@ -124,7 +124,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         }
 
         CommandDeck q = (CommandDeck) obj;
-        
+
         if (this.numOfSkills() != q.numOfSkills()) {
             return false;
         }
@@ -149,6 +149,4 @@ public abstract class CommandDeckSecondary implements CommandDeck {
     public int hashCode() {
         return this.numOfSkills();
     }
-
-
 }

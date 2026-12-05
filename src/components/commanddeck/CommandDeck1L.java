@@ -123,6 +123,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
         assert skill != null : "Violation of: key is not null";
         assert this.contains(skill) : "Violation of: skill exists";
         assert this.quantity(skill) >= 2 : "Violation of: skill quantity < 2";
+        assert this.numOfSkills() > 0 : "Violation of: this has more than 1 skill";
 
         /*  we remove two pairs from this, if the wuanity is greater than 2 for
         that skill, subtract 2 from the value and leave it. if it is == 0 after
@@ -158,6 +159,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
         assert skill != null : "Violation of: key is not null";
         assert this.contains(skill) : "Violation of: skill exists";
         assert this.quantity(skill) > 0 : "Violation of: skill quantity < 2";
+        assert this.numOfSkills() > 0 : "Violation of: this has more than 1 skill";
 
         /*  we remove one skill from this */
         int quantity = this.deck.get(skill);
