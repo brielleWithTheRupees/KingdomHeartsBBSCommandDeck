@@ -121,6 +121,7 @@ public class CommandDeck1L extends CommandDeckSecondary {
     @Override
     public CommandBuilder removePairFromDeck(CommandBuilder skill) {
         assert skill != null : "Violation of: key is not null";
+        assert this.contains(skill) : "Violation of: skill exists";
         assert this.quantity(skill) >= 2 : "Violation of: skill quantity < 2";
 
         /*  we remove two pairs from this, if the wuanity is greater than 2 for
@@ -155,12 +156,10 @@ public class CommandDeck1L extends CommandDeckSecondary {
     @Override
     public CommandBuilder removeFromDeck(CommandBuilder skill) {
         assert skill != null : "Violation of: key is not null";
+        assert this.contains(skill) : "Violation of: skill exists";
         assert this.quantity(skill) > 0 : "Violation of: skill quantity < 2";
 
-        /*  we remove two pairs from this, if the wuanity is greater than 2 for
-        that skill, subtract 2 from the value and leave it. if it is == 0 after
-        removing too, remove the skill completely from the map.
-        */
+        /*  we remove one skill from this */
         int quantity = this.deck.get(skill);
         int skillsLeft = quantity - 1;
 

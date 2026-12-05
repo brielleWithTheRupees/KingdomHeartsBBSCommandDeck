@@ -88,8 +88,25 @@ public abstract class CommandDeckSecondary implements CommandDeck {
 
         // representation {(CURE, 1): 3}
         StringBuilder rep = new StringBuilder("{");
-        
-        return "";
+        int count = 0;
+
+        for (CommandBuilder skill : this) {
+            rep.append("(");
+            rep.append(skill.name());
+            rep.append(", ");
+            rep.append(skill.level());
+            rep.append("): ");
+            rep.append(this.quantity(skill));
+
+            count++;
+
+            if (count < this.numOfSkills()) {
+                rep.append(", ");
+            }
+        }
+
+        rep.append("}");
+        return rep.toString();
     }
 
     /**
@@ -107,6 +124,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
         }
 
         CommandDeck q = (CommandDeck) obj;
+        
         if (this.numOfSkills() != q.numOfSkills()) {
             return false;
         }
