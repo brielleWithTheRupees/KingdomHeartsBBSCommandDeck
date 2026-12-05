@@ -50,7 +50,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
     }
 
     /**
-     * Reports the level of the skill.
+     * Reports the name of upgraded skill.
      *
      * @param s
      *      the skill pair that is to be upgraded

@@ -146,4 +146,32 @@ public class CommandDeckTest {
         assertEquals(2, a.numOfSkills());
     }
 
+    /* Quantity Tests */
+
+    /** Test adding skills with the same name but different levels. */
+    @Test
+    public void testQuantity1() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 1));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 1)));
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 3)));
+
+    }
+
+    /* Contains Tests */
+    /** Test adding skills with the same name but different levels. */
+    @Test
+    public void testQuantity1() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 1));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 1)));
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 3)));
+
+    }
+
+    /* Fuse Tests */
 }
