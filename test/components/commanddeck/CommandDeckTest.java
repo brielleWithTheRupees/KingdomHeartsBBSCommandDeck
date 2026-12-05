@@ -148,7 +148,7 @@ public class CommandDeckTest {
 
     /* Quantity Tests */
 
-    /** Test adding skills with the same name but different levels. */
+    /** Test quanity on skill with two separate levels. */
     @Test
     public void testQuantity1() {
         CommandDeck a = new CommandDeck1L();
@@ -162,7 +162,7 @@ public class CommandDeckTest {
 
     /* Contains Tests */
 
-    /** Test adding skills with the same name but different levels. */
+    /** Test contains on a skill that exist. */
     @Test
     public void testContainsTrue() {
         CommandDeck a = new CommandDeck1L();
@@ -173,7 +173,7 @@ public class CommandDeckTest {
 
     }
 
-    /** Test adding skills with the same name but different levels. */
+    /** Test contains on a skill that DNE. */
     @Test
     public void testContainsFalse() {
         CommandDeck a = new CommandDeck1L();
@@ -219,4 +219,18 @@ public class CommandDeckTest {
 
         assertEquals(expected, a);
     }
+
+    /* Test Level */
+
+    /** Test skill reporting. */
+    @Test
+    public void testLevel() {
+        CommandDeck a = new CommandDeck1L();
+        CommandBuilder skill = new CommandBuilder ("CURE", 3);
+        a.addToDeck(skill);
+        assertEquals(2, a.level(skill));
+    }
+
+    
 }
+
