@@ -86,6 +86,9 @@ public abstract class CommandDeckSecondary implements CommandDeck {
     @Override
     public String toString() {
 
+        // representation {(CURE, 1): 3}
+        StringBuilder rep = new StringBuilder("{");
+        
         return "";
     }
 
