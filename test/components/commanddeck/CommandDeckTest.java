@@ -228,9 +228,42 @@ public class CommandDeckTest {
         CommandDeck a = new CommandDeck1L();
         CommandBuilder skill = new CommandBuilder ("CURE", 3);
         a.addToDeck(skill);
-        assertEquals(2, a.level(skill));
+        assertEquals(3, a.level(skill));
     }
 
-    
+    /* Tests for upgrade */
+
+    /** Test upgrading cure skills. */
+    @Test
+    public void testUpgradeCure() {
+        CommandDeck a = new CommandDeck1L();
+
+        assertEquals("CURA",
+                a.upgrade(new CommandBuilder("CURE", 3)));
+        assertEquals("CURAGA",
+                a.upgrade(new CommandBuilder("CURA", 3)));
+    }
+
+    /** Test upgrading cure skills. */
+    @Test
+    public void testUpgradeFire() {
+        CommandDeck a = new CommandDeck1L();
+
+        assertEquals("FIRA",
+                a.upgrade(new CommandBuilder("FIRE", 3)));
+        assertEquals("FIRAGA",
+                a.upgrade(new CommandBuilder("FIRA", 3)));
+    }
+
+    /** Test upgrading thunder skills. */
+    @Test
+    public void testUpgradeThunder() {
+        CommandDeck a = new CommandDeck1L();
+
+        assertEquals("THUNDARA",
+                a.upgrade(new CommandBuilder("THUNDER", 3)));
+        assertEquals("THUNDAGA",
+                a.upgrade(new CommandBuilder("THUNDARA", 3)));
+    }
 }
 
