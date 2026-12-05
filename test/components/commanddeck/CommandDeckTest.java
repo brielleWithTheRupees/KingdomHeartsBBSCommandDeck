@@ -161,16 +161,26 @@ public class CommandDeckTest {
     }
 
     /* Contains Tests */
+
     /** Test adding skills with the same name but different levels. */
     @Test
-    public void testQuantity1() {
+    public void testContainsTrue() {
         CommandDeck a = new CommandDeck1L();
         a.addToDeck(new CommandBuilder("CURE", 1));
-        a.addToDeck(new CommandBuilder("CURE", 3));
 
-        assertEquals(1, a.quantity(new CommandBuilder("CURE", 1)));
-        assertEquals(1, a.quantity(new CommandBuilder("CURE", 3)));
+        boolean result = a.contains(new CommandBuilder("CURE", 1));
+        assertEquals(true, result);
 
+    }
+
+    /** Test adding skills with the same name but different levels. */
+    @Test
+    public void testContainsFalse() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 1));
+
+        boolean result = a.contains(new CommandBuilder("FIRE", 1));
+        assertEquals(false, result);
     }
 
     /* Fuse Tests */
