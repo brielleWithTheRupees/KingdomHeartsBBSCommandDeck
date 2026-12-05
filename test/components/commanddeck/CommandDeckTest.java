@@ -384,8 +384,55 @@ public class CommandDeckTest {
         assertEquals(0, b.numOfSkills());
     }
 
-    
+    /** Test newInstance on empty deck. */
+    @Test
+    public void testNewInstance() {
+        CommandDeck a = new CommandDeck1L();
+        CommandDeck b = a.newInstance();
 
+        assertEquals(0, b.numOfSkills());
+        assertEquals(a.getClass(), b.getClass());
+    }
+
+    /** Test newInstance on a nonempty deck. */
+    @Test
+    public void testNewInstanceNonEmpty() {
+        CommandDeck a = new CommandDeck1L();
+
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        CommandDeck b = a.newInstance();
+
+        assertEquals(0, b.numOfSkills());
+        assertEquals(1, a.numOfSkills());
+        assertEquals(a.getClass(), b.getClass());
+    }
+
+    /** Test clearing an empty deck. */
+    @Test
+    public void testClearEmpty() {
+        CommandDeck a = new CommandDeck1L();
+        a.clear();
+
+        assertEquals(0, a.numOfSkills());
+    }
+
+    /** Test clearing a deck with multiple skills. */
+    @Test
+    public void testClearMultipleSkills() {
+        CommandDeck a = new CommandDeck1L();
+
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("FIRE", 1));
+        a.addToDeck(new CommandBuilder("THUNDER", 2));
+        a.clear();
+
+        CommandDeck expected = new CommandDeck1L();
+
+        assertEquals(expected, a);
+        assertEquals(0, a.numOfSkills());
+    }
 
 }
 
