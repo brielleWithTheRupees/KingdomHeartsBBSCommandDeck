@@ -1,6 +1,7 @@
 package components.commanddeck;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -21,8 +22,10 @@ public class CommandDeckTest {
         expected.addToDeck(new CommandBuilder("CURA", 1));
         expected.addToDeck(new CommandBuilder("CURAGA", 2));
 
-        a.removeFromDeck(new CommandBuilder("CURE", 3));
+        CommandBuilder removed = a.removeFromDeck(new CommandBuilder("CURE", 3));
+
         assertEquals(expected, a);
+        assertEquals(new CommandBuilder("CURE", 3), removed);
     }
 
     /** Test for remove pair. */
@@ -36,11 +39,11 @@ public class CommandDeckTest {
 
         CommandDeck expected = new CommandDeck1L();
         expected.addToDeck(new CommandBuilder("CURA", 1));
-        expected.addToDeck(new CommandBuilder("CURAGA", 2));
+        expected.addToDeck(new CommandBuilder("CURE", 3));
 
         // lets completely get rid of CURE
         a.removeFromDeck(new CommandBuilder("CURE", 3));
-        a.removeFromDeck(new CommandBuilder("CURE", 3));
+        a.removeFromDeck(new CommandBuilder("CURAGA", 2));
 
         assertEquals(expected, a);
     }
@@ -92,6 +95,55 @@ public class CommandDeckTest {
         a.removePairFromDeck(new CommandBuilder("CURE", 3));
 
         assertEquals(expected, a);
+    }
+
+    /* Test for  addToDeck */
+
+   /** Test adding a skill to an empty deck. */
+    @Test
+    public void testAddToEmptyDeck() {
+        CommandDeck a = new CommandDeck1L();
+        CommandBuilder skill = new CommandBuilder("CURE", 3);
+        a.addToDeck(skill);
+
+        assertTrue(a.contains(skill));
+        assertEquals(1, a.quantity(skill));
+        assertEquals(1, a.numOfSkills());
+    }
+
+    /** Test adding a duplicate skill. */
+    @Test
+    public void testAddExistingSkill() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        assertEquals(2, a.quantity(new CommandBuilder("CURE", 3)));
+        assertEquals(1, a.numOfSkills());
+    }
+
+    /** Test adding a different skill to a nonempty deck. */
+    @Test
+    public void testAddDifferentSkill() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("FIRE", 2));
+
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 3)));
+        assertEquals(1, a.quantity(new CommandBuilder("FIRE", 2)));
+        assertEquals(2, a.numOfSkills());
+    }
+
+    /** Test adding skills with the same name but different levels. */
+    @Test
+    public void testAddDifferentLevel() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 1));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 1)));
+        assertEquals(1, a.quantity(new CommandBuilder("CURE", 3)));
+        assertEquals(2, a.numOfSkills());
     }
 
 }
