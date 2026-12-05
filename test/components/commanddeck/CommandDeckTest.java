@@ -325,7 +325,7 @@ public class CommandDeckTest {
 
     /** Test equlity with different quantity same skill. */
     @Test
-    public void testEqualsDiffQuant() {
+    public void testEqualsDifferentQuantity() {
         CommandDeck a = new CommandDeck1L();
         a.addToDeck(new CommandBuilder("CURE",3 ));
         a.addToDeck(new CommandBuilder("CURE",3));
@@ -347,6 +347,45 @@ public class CommandDeckTest {
         assertFalse(a.equals(b));
     }
 
+    /** Test transferFrom between two nonempty decks. */
+    @Test
+    public void testTransferFromNonEmpty() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("FIRE", 1));
+
+        CommandDeck b = new CommandDeck1L();
+        b.addToDeck(new CommandBuilder("CURE", 3));
+        b.addToDeck(new CommandBuilder("CURE", 3));
+
+        CommandDeck expected = new CommandDeck1L();
+        expected.addToDeck(new CommandBuilder("CURE", 3));
+        expected.addToDeck(new CommandBuilder("CURE", 3));
+
+        a.transferFrom(b);
+
+        assertEquals(expected, a);
+        assertEquals(0, b.numOfSkills());
+    }
+
+    /** Test transferFrom with an empty destination. */
+    @Test
+    public void testTransferFromEmptyDestination() {
+        CommandDeck a = new CommandDeck1L();
+        CommandDeck b = new CommandDeck1L();
+
+        CommandBuilder skill = new CommandBuilder("CURE", 3);
+        b.addToDeck(skill);
+
+        a.transferFrom(b);
+
+        assertEquals(1, a.numOfSkills());
+        assertTrue(a.contains(skill));
+        assertEquals(1, a.quantity(skill));
+        assertEquals(0, b.numOfSkills());
+    }
+
     
+
+
 }
 
