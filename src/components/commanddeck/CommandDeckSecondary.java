@@ -11,7 +11,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
      *
      * @ensures |this| = |#this| - 1
      * @requires s is in DOMAIN(this)
-     * @requires s.level() == 3 and quantity(s) >= 2
+     * @requires  quantity(s) >= 2
      */
     @Override
     public void fuse(CommandBuilder s) {
@@ -27,7 +27,7 @@ public abstract class CommandDeckSecondary implements CommandDeck {
             // create upgraded skill
             String upgradedSkillName = this.upgrade(s);
 
-            CommandBuilder upgradedSkill = new CommandBuilder(upgradedSkillName, 0);
+            CommandBuilder upgradedSkill = new CommandBuilder(upgradedSkillName, 1);
 
             // put back
             this.addToDeck(upgradedSkill);

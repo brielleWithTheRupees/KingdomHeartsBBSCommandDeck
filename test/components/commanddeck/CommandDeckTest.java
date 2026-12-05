@@ -184,4 +184,39 @@ public class CommandDeckTest {
     }
 
     /* Fuse Tests */
+
+    /** Test fuse for valid levels. */
+    @Test
+    public void testFuse1() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 3));
+        a.addToDeck(new CommandBuilder("CURA", 3));
+        a.addToDeck(new CommandBuilder("CURE", 3));
+
+        CommandDeck expected = new CommandDeck1L();
+        expected.addToDeck(new CommandBuilder("CURA", 3));
+        expected.addToDeck(new CommandBuilder("CURA", 1));
+
+        a.fuse(new CommandBuilder("CURE", 3));
+
+        assertEquals(expected, a);
+    }
+
+    /** Test fuse with invalid skill level. */
+    @Test
+    public void testFuseInvalid() {
+        CommandDeck a = new CommandDeck1L();
+        a.addToDeck(new CommandBuilder("CURE", 2));
+        a.addToDeck(new CommandBuilder("CURA", 3));
+        a.addToDeck(new CommandBuilder("CURE", 2));
+
+        CommandDeck expected = new CommandDeck1L();
+        expected.addToDeck(new CommandBuilder("CURE", 2));
+        expected.addToDeck(new CommandBuilder("CURA", 3));
+        expected.addToDeck(new CommandBuilder("CURE", 2));
+
+        a.fuse(new CommandBuilder("CURE", 2));
+
+        assertEquals(expected, a);
+    }
 }
