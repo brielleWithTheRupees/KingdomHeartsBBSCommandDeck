@@ -2,7 +2,7 @@ import components.commanddeck.CommandBuilder;
 import components.commanddeck.CommandDeck;
 import components.commanddeck.CommandDeck1L;
 
-/** Use case that simulates drawing cards from a deck. */
+/** Use case that simulates drawing cards as PLAYER  from a deck. */
 public class CardDeck {
 
     /** Representation. */
@@ -18,9 +18,9 @@ public class CardDeck {
         this.deck.removeFromDeck(new CommandBuilder("FIRE", 1));
     }
 
-    /** Removes a kinown playing card from a standard deck. */
-    public void removeFromDeckCard() {
-        this.deck.removeFromDeck(new CommandBuilder("FIRE", 1));
+    /** adds attack card to deck. */
+    public void addAttackCard() {
+        this.deck.addToDeck(new CommandBuilder("THUNDER", 1));
     }
 
 }
